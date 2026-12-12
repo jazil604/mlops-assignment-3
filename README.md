@@ -4,32 +4,39 @@
 Deploy an Nginx container using a Kubernetes Pod and expose it with a Service.
 
 ## Tools
-- Ubuntu
+- Windows 11
 - Kubernetes
 - Minikube
 - kubectl
-- Docker
+- Docker Desktop
 - Visual Studio Code
+- Git and GitHub
 
-## Project files
-- `app.yml` — creates the Nginx Pod.
-- `service.yml` — exposes the Pod through a NodePort Service.
-- `requirements.txt` — no Python packages are needed for this project.
+## Project Files
+- `app.yml` — Creates the Nginx Pod.
+- `service.yml` — Exposes the Pod through a NodePort Service.
+- `requirements.txt` — No Python packages are required.
 
-## Start Minikube
+## Step 1: Start Minikube
+
 ```bash
 minikube start --driver=docker
 ```
 
-## Deploy the Pod and Service
-Run these commands from this project directory:
+## Step 2: Deploy the Pod
 
 ```bash
 kubectl apply -f app.yml
+```
+
+## Step 3: Deploy the Service
+
+```bash
 kubectl apply -f service.yml
 ```
 
-## Check deployment
+## Step 4: Check Deployment
+
 ```bash
 kubectl get pods
 kubectl get services
@@ -37,41 +44,78 @@ kubectl get services
 
 Wait until `nginx-pod` shows `Running`.
 
-## Open Nginx
+## Step 5: Open Nginx
+
 ```bash
 minikube service nginx-service
 ```
 
-The browser should show the Nginx welcome page.
+The browser should display the Nginx Welcome Page.
 
-## Remove resources
+## Step 6: Remove Resources
+
 ```bash
 kubectl delete -f service.yml
 kubectl delete -f app.yml
 ```
 
-## Git workflow
-Create an empty GitHub repository, then run:
+## Git Workflow
+
+### 1. Initialize Git
 
 ```bash
 git init
+```
+
+### 2. Add Files
+
+```bash
 git add .
-git commit -m "Add Kubernetes Nginx project"
+```
+
+### 3. Commit Changes
+
+```bash
+git commit -m "Complete MLOps Assignment 3"
+```
+
+### 4. Create Main Branch
+
+```bash
 git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/MLOps-Assignment-3.git
+```
+
+### 5. Connect GitHub Repository
+
+```bash
+git remote add origin https://github.com/jazil604/mlops-assignment-3.git
+```
+
+### 6. Push Project
+
+```bash
 git push -u origin main
 ```
 
-To create a feature branch and open a Pull Request:
+### 7. Create Feature Branch
 
 ```bash
 git checkout -b feature/nginx-update
-# Make a change to a project file, then:
+```
+
+### 8. Make Changes and Push
+
+```bash
 git add .
 git commit -m "Update Nginx project"
 git push -u origin feature/nginx-update
 ```
 
-On GitHub, open **Pull requests** → **New pull request**, select
-`feature/nginx-update` as the compare branch and `main` as the base branch,
-then create the pull request.
+### 9. Create Pull Request
+
+1. Open the GitHub repository.
+2. Select Pull requests.
+3. Click New pull request.
+4. Base branch: `main`.
+5. Compare branch: `feature/nginx-update`.
+6. Click Create pull request.
