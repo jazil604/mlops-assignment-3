@@ -118,4 +118,9 @@ git push -u origin feature/nginx-update
 3. Click New pull request.
 4. Base branch: `main`.
 5. Compare branch: `feature/nginx-update`.
-6. Click Create pull request.
+6. Click Create pull request.git add README.md
+
+## Deployment Status
+
+Nginx Pod deployed successfully using Minikube.
+Kubernetes Service is working successfully.
